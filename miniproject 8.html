@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DAY 8 Mini Projects</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:20px;
+}
+.section{
+    background:#fff;
+    padding:15px;
+    margin-bottom:25px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h2{
+    background:#2c3e50;
+    color:#fff;
+    padding:10px;
+    border-radius:5px;
+}
+input, textarea, button{
+    width:100%;
+    padding:8px;
+    margin:8px 0;
+}
+button{
+    background:#3498db;
+    color:#fff;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+.result{
+    margin-top:10px;
+    font-weight:bold;
+}
+.highlight{
+    color:#e74c3c;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MINI PROJECT 1 -->
+<div class="section">
+<h2>Mini Project 1: Username Generator</h2>
+<input id="fname" placeholder="First Name">
+<input id="lname" placeholder="Last Name">
+<button onclick="generateUsername()">Generate Username</button>
+<div class="result" id="usernameResult"></div>
+</div>
+
+<!-- MINI PROJECT 2 -->
+<div class="section">
+<h2>Mini Project 2: Palindrome Checker</h2>
+<input id="palInput" placeholder="Enter word or sentence">
+<button onclick="checkPalindrome()">Check</button>
+<div class="result" id="palResult"></div>
+</div>
+
+<!-- MINI PROJECT 3 -->
+<div class="section">
+<h2>Mini Project 3: Text Reverser</h2>
+<input id="reverseInput" placeholder="Enter text">
+<button onclick="reverseText()">Reverse</button>
+<div class="result" id="reverseResult"></div>
+</div>
+
+<!-- MINI PROJECT 4 -->
+<div class="section">
+<h2>Mini Project 4: Word Counter</h2>
+<textarea id="wordInput" placeholder="Enter a sentence"></textarea>
+<button onclick="countWords()">Count Words</button>
+<div class="result" id="wordResult"></div>
+</div>
+
+<!-- MINI PROJECT 5 -->
+<div class="section">
+<h2>Mini Project 5: Email Formatter & Validator</h2>
+<input id="emailInput" placeholder="Enter Email">
+<button onclick="validateEmail()">Validate</button>
+<div class="result" id="emailResult"></div>
+</div>
+
+<!-- MINI PROJECT 6 -->
+<div class="section">
+<h2>Mini Project 6: Sentence Transformer</h2>
+<textarea id="sentenceInput" placeholder="Enter a sentence"></textarea>
+<button onclick="transformSentence()">Transform</button>
+<div class="result" id="sentenceResult"></div>
+</div>
+
+<script>
+/* ===== MINI PROJECT 1 ===== */
+function generateUsername(){
+    let f = fname.value.substring(0,3).toLowerCase();
+    let l = lname.value.substring(0,3).toLowerCase();
+    let rand = Math.floor(100 + Math.random()*900);
+    usernameResult.innerText = "Username: " + f + l + rand;
+}
+
+/* ===== MINI PROJECT 2 ===== */
+function checkPalindrome(){
+    let str = palInput.value.toLowerCase().replace(/[^a-z0-9]/g,"");
+    let rev = str.split("").reverse().join("");
+    palResult.innerText = (str === rev) ? "Palindrome" : "Not a Palindrome";
+}
+
+/* ===== MINI PROJECT 3 ===== */
+function reverseText(){
+    reverseResult.innerText = reverseInput.value.split("").reverse().join("");
+}
+
+/* ===== MINI PROJECT 4 ===== */
+function countWords(){
+    let words = wordInput.value.trim().split(/\s+/);
+    wordResult.innerText = "Word Count: " + (wordInput.value.trim() ? words.length : 0);
+}
+
+/* ===== MINI PROJECT 5 ===== */
+function validateEmail(){
+    let email = emailInput.value;
+    let regex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(regex.test(email)){
+        let [user, domain] = email.split("@");
+        emailResult.innerHTML = 
+            "Valid Email<br>Username: " + user + "<br>Domain: " + domain;
+    }else{
+        emailResult.innerText = "Invalid Email Format";
+    }
+}
+
+/* ===== MINI PROJECT 6 ===== */
+function transformSentence(){
+    let sentence = sentenceInput.value.trim();
+    let words = sentence.split(/\s+/);
+    
+    let capitalized = words.map(w=>w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
+    let kebab = words.join("-").toLowerCase();
+    let snake = words.join("_").toLowerCase();
+
+    let longest = words.reduce((a,b)=>a.length>b.length?a:b);
+    let shortest = words.reduce((a,b)=>a.length<b.length?a:b);
+
+    sentenceResult.innerHTML = `
+    Capitalized: ${capitalized}<br>
+    Total Words: ${words.length}<br>
+    Total Characters: ${sentence.length}<br>
+    Kebab-case: ${kebab}<br>
+    Snake_case: ${snake}<br>
+    Longest Word: <span class="highlight">${longest}</span><br>
+    Shortest Word: <span class="highlight">${shortest}</span>
+    `;
+}
+</script>
+
+</body>
+</html>

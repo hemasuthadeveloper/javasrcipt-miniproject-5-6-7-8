@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Projects 1–6</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    padding: 20px;
+}
+
+h2 {
+    background: #2c3e50;
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.section {
+    background: white;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+}
+
+input, button {
+    padding: 8px;
+    margin: 5px 0;
+}
+
+button {
+    background: #3498db;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button:hover {
+    background: #2980b9;
+}
+
+ul {
+    padding-left: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MINI PROJECT 1 -->
+<div class="section">
+<h2>Mini Project 1: Movie Booking System</h2>
+<input type="text" id="movieName" placeholder="Enter movie name">
+<button onclick="bookMovie()">Book Ticket</button>
+<p id="movieResult"></p>
+</div>
+
+<!-- MINI PROJECT 2 -->
+<div class="section">
+<h2>Mini Project 2: Product Inventory System</h2>
+<input type="text" id="productName" placeholder="Product name">
+<input type="number" id="productQty" placeholder="Quantity">
+<button onclick="addProduct()">Add Product</button>
+<button onclick="removeProduct()">Remove Product</button>
+<ul id="inventoryList"></ul>
+</div>
+
+<!-- MINI PROJECT 3 -->
+<div class="section">
+<h2>Mini Project 3: Library Book Tracker</h2>
+<input type="text" id="bookTitle" placeholder="Book title">
+<button onclick="borrowBook()">Borrow</button>
+<button onclick="returnBook()">Return</button>
+<ul id="borrowedBooks"></ul>
+</div>
+
+<!-- MINI PROJECT 4 -->
+<div class="section">
+<h2>Mini Project 4: Employee Management System</h2>
+<input type="text" id="empName" placeholder="Employee name">
+<input type="text" id="empRole" placeholder="Role">
+<input type="number" id="empSalary" placeholder="Salary">
+<button onclick="addEmployee()">Add Employee</button>
+<button onclick="removeEmployee()">Remove Employee</button>
+<p id="avgSalary"></p>
+<ul id="rolesList"></ul>
+</div>
+
+<!-- MINI PROJECT 5 -->
+<div class="section">
+<h2>Mini Project 5: Product Inventory (Simple)</h2>
+<input type="text" id="stockName" placeholder="Product name">
+<input type="number" id="stockQty" placeholder="Quantity">
+<button onclick="addStock()">Add</button>
+<ul id="stockList"></ul>
+</div>
+
+<!-- MINI PROJECT 6 -->
+<div class="section">
+<h2>Mini Project 6: Student Record Management</h2>
+<button onclick="showStudents()">Show Students</button>
+<ul id="studentList"></ul>
+<p id="classAverage"></p>
+</div>
+
+<script>
+/* MINI PROJECT 1 */
+let movies = ["Avatar", "Titanic", "Inception"];
+
+function bookMovie() {
+    let name = document.getElementById("movieName").value;
+    document.getElementById("movieResult").innerText =
+        movies.includes(name) ? "Ticket booked!" : "Movie not available";
+}
+
+/* MINI PROJECT 2 */
+let inventory = [];
+
+function addProduct() {
+    let name = productName.value;
+    let qty = productQty.value;
+    inventory.push({ name, qty });
+    displayInventory();
+}
+
+function removeProduct() {
+    let name = productName.value;
+    inventory = inventory.filter(p => p.name !== name);
+    displayInventory();
+}
+
+function displayInventory() {
+    inventoryList.innerHTML = "";
+    inventory.forEach(p => {
+        inventoryList.innerHTML += `<li>${p.name} - ${p.qty}</li>`;
+    });
+}
+
+/* MINI PROJECT 3 */
+let books = [
+    { title: "1984", isBorrowed: false },
+    { title: "Alchemist", isBorrowed: false }
+];
+
+function borrowBook() {
+    let title = bookTitle.value;
+    let book = books.find(b => b.title === title);
+    if (book) book.isBorrowed = true;
+    displayBorrowed();
+}
+
+function returnBook() {
+    let title = bookTitle.value;
+    let book = books.find(b => b.title === title);
+    if (book) book.isBorrowed = false;
+    displayBorrowed();
+}
+
+function displayBorrowed() {
+    borrowedBooks.innerHTML = "";
+    books.filter(b => b.isBorrowed)
+         .forEach(b => borrowedBooks.innerHTML += `<li>${b.title}</li>`);
+}
+
+/* MINI PROJECT 4 */
+let employees = [];
+
+function addEmployee() {
+    employees.push({
+        name: empName.value,
+        role: empRole.value,
+        salary: Number(empSalary.value)
+    });
+    updateEmployeeData();
+}
+
+function removeEmployee() {
+    employees = employees.filter(e => e.name !== empName.value);
+    updateEmployeeData();
+}
+
+function updateEmployeeData() {
+    let avg = employees.reduce((s,e)=>s+e.salary,0)/employees.length || 0;
+    avgSalary.innerText = "Average Salary: " + avg;
+
+    let roles = [...new Set(employees.map(e=>e.role))];
+    rolesList.innerHTML = "";
+    roles.forEach(r => rolesList.innerHTML += `<li>${r}</li>`);
+}
+
+/* MINI PROJECT 5 */
+let stock = [];
+
+function addStock() {
+    stock.push({ name: stockName.value, qty: stockQty.value });
+    stockList.innerHTML = "";
+    stock.forEach(s => stockList.innerHTML += `<li>${s.name} - ${s.qty}</li>`);
+}
+
+/* MINI PROJECT 6 */
+let students = [
+    { name: "Asha", age: 20, marks: 80 },
+    { name: "Ravi", age: 21, marks: 70 },
+    { name: "Meena", age: 19, marks: 90 }
+];
+
+function showStudents() {
+    let total = 0;
+    studentList.innerHTML = "";
+    students.forEach(s => {
+        total += s.marks;
+        studentList.innerHTML += `<li>${s.name} | Age: ${s.age} | Marks: ${s.marks}</li>`;
+    });
+    classAverage.innerText = "Class Average: " + (total/students.length);
+}
+</script>
+
+</body>
+</html>

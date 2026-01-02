@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mini Projects 1 to 6</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    padding:30px;
+    display:flex;
+    justify-content:center;
+}
+.wrapper{
+    width:420px;
+    text-align:center;
+}
+.container{
+    background:#fff;
+    padding:20px;
+    margin-bottom:30px;
+    border-radius:8px;
+    box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+h1{margin-bottom:5px;}
+hr{margin-bottom:15px;}
+input{
+    width:100%;
+    padding:8px;
+    margin-bottom:8px;
+}
+button{
+    width:100%;
+    padding:8px;
+    background:#4CAF50;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    margin-bottom:8px;
+}
+button.remove{background:#e74c3c;}
+ul{
+    list-style:none;
+    padding:0;
+    text-align:left;
+}
+li{
+    padding:5px;
+    border-bottom:1px solid #ddd;
+}
+.result{margin-top:10px;}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<!-- ===== MINI PROJECT 1 ===== -->
+<h1>Mini Project 1</h1>
+<hr>
+<div class="container">
+<h2>Student Grade Calculator</h2>
+<input type="number" id="s1" placeholder="Subject 1">
+<input type="number" id="s2" placeholder="Subject 2">
+<input type="number" id="s3" placeholder="Subject 3">
+<input type="number" id="s4" placeholder="Subject 4">
+<input type="number" id="s5" placeholder="Subject 5">
+<button onclick="calculateGrade()">Calculate</button>
+<div class="result" id="gradeResult"></div>
+</div>
+
+<!-- ===== MINI PROJECT 2 ===== -->
+<h1>Mini Project 2</h1>
+<hr>
+<div class="container">
+<h2>Grocery Shopping List</h2>
+<input type="text" id="itemInput" placeholder="Item name">
+<button onclick="addItem()">Add Item</button>
+<input type="text" id="removeInput" placeholder="Remove item name">
+<button class="remove" onclick="removeItem()">Remove Item</button>
+<ul id="groceryList"></ul>
+</div>
+
+<!-- ===== MINI PROJECT 3 ===== -->
+<h1>Mini Project 3</h1>
+<hr>
+<div class="container">
+<h2>Tip Calculator</h2>
+<input type="number" id="bill" placeholder="Bill Amount">
+<input type="number" id="tipPercent" placeholder="Tip Percentage">
+<button onclick="calculateTipTotal()">Calculate</button>
+<div class="result" id="tipResult"></div>
+</div>
+
+<!-- ===== MINI PROJECT 4 ===== -->
+<h1>Mini Project 4</h1>
+<hr>
+<div class="container">
+<h2>To-Do List</h2>
+<input type="text" id="taskInput" placeholder="Task name">
+<button onclick="addTask()">Add Task</button>
+<input type="number" id="taskIndex" placeholder="Delete task index">
+<button class="remove" onclick="deleteTask()">Delete Task</button>
+<ul id="taskList"></ul>
+</div>
+
+<!-- ===== MINI PROJECT 5 ===== -->
+<h1>Mini Project 5</h1>
+<hr>
+<div class="container">
+<h2>Bill Split Calculator</h2>
+<input type="number" id="totalBill" placeholder="Total Bill">
+<input type="number" id="people" placeholder="Number of People">
+<button onclick="splitBill()">Split</button>
+<div class="result" id="splitResult"></div>
+</div>
+
+<!-- ===== MINI PROJECT 6 ===== -->
+<h1>Mini Project 6</h1>
+<hr>
+<div class="container">
+<h2>Shopping Cart</h2>
+<input type="text" id="cartItem" placeholder="Item name">
+<input type="number" id="cartPrice" placeholder="Item price">
+<button onclick="addCartItem()">Add to Cart</button>
+<ul id="cartList"></ul>
+<div class="result" id="cartTotal"></div>
+</div>
+
+</div>
+
+<script>
+/* ===== PROJECT 1 ===== */
+function calculateGrade(){
+ let total=Number(s1.value)+Number(s2.value)+Number(s3.value)+Number(s4.value)+Number(s5.value);
+ let avg=total/5;
+ let grade=avg>=90?"A":avg>=75?"B":avg>=50?"C":"F";
+ gradeResult.innerHTML="Total: "+total+"<br>Average: "+avg.toFixed(2)+"<br>Grade: "+grade;
+}
+
+/* ===== PROJECT 2 ===== */
+let grocery=[];
+function addItem(){
+ if(itemInput.value){
+  grocery.push(itemInput.value);
+  itemInput.value="";
+  displayGrocery();
+ }
+}
+function removeItem(){
+ grocery=grocery.filter(i=>i!==removeInput.value);
+ removeInput.value="";
+ displayGrocery();
+}
+function displayGrocery(){
+ groceryList.innerHTML="";
+ grocery.forEach(i=>{
+  let li=document.createElement("li");
+  li.textContent=i;
+  groceryList.appendChild(li);
+ });
+}
+
+/* ===== PROJECT 3 ===== */
+function calculateTip(bill,percent){return bill*percent/100;}
+function calculateTotal(bill,tip){return bill+tip;}
+function calculateTipTotal(){
+ let tip=calculateTip(Number(bill.value),Number(tipPercent.value));
+ let total=calculateTotal(Number(bill.value),tip);
+ tipResult.innerHTML="Tip: ₹"+tip+"<br>Total: ₹"+total;
+}
+
+/* ===== PROJECT 4 ===== */
+let tasks=[];
+function addTask(){
+ if(taskInput.value){
+  tasks.push(taskInput.value);
+  taskInput.value="";
+  displayTasks();
+ }
+}
+function deleteTask(){
+ tasks.splice(taskIndex.value,1);
+ taskIndex.value="";
+ displayTasks();
+}
+function displayTasks(){
+ taskList.innerHTML="";
+ tasks.forEach((t,i)=>{
+  let li=document.createElement("li");
+  li.textContent=i+" : "+t;
+  taskList.appendChild(li);
+ });
+}
+
+/* ===== PROJECT 5 ===== */
+function splitBill(){
+ let per=Number(totalBill.value)/Number(people.value);
+ splitResult.innerHTML="Each person pays: ₹"+per.toFixed(2);
+}
+
+/* ===== PROJECT 6 ===== */
+let cart=[];
+function addCartItem(){
+ if(cartItem.value && cartPrice.value){
+  cart.push({name:cartItem.value,price:Number(cartPrice.value)});
+  cartItem.value="";
+  cartPrice.value="";
+  displayCart();
+ }
+}
+function displayCart(){
+ cartList.innerHTML="";
+ let total=0;
+ cart.forEach(i=>{
+  let li=document.createElement("li");
+  li.textContent=i.name+" - ₹"+i.price;
+  cartList.appendChild(li);
+  total+=i.price;
+ });
+ cartTotal.innerHTML="Total Price: ₹"+total;
+}
+</script>
+
+</body>
+</html>

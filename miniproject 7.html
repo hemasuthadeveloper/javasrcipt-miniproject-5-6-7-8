@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>DAY 7 Mini Projects</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f2f2f2;
+    padding:20px;
+}
+h2{
+    background:#34495e;
+    color:white;
+    padding:10px;
+    border-radius:5px;
+}
+.section{
+    background:white;
+    padding:15px;
+    margin-bottom:25px;
+    border-radius:8px;
+}
+input, button{
+    padding:8px;
+    margin:5px 0;
+}
+button{
+    background:#3498db;
+    color:white;
+    border:none;
+    border-radius:4px;
+    cursor:pointer;
+}
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+}
+table, th, td{
+    border:1px solid #ccc;
+}
+th, td{
+    padding:8px;
+    text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<!-- MINI PROJECT 1 -->
+<div class="section">
+<h2>Mini Project 1: Employee Management System</h2>
+<input id="empName" placeholder="Name">
+<input id="empPos" placeholder="Position">
+<input id="empSal" type="number" placeholder="Salary">
+<button onclick="addEmployee()">Add Employee</button>
+
+<table>
+<thead>
+<tr><th>Name</th><th>Position</th><th>Salary</th></tr>
+</thead>
+<tbody id="empTable"></tbody>
+</table>
+</div>
+
+<!-- MINI PROJECT 2 -->
+<div class="section">
+<h2>Mini Project 2: Library Management System</h2>
+<input id="bookTitle" placeholder="Title">
+<input id="bookAuthor" placeholder="Author">
+<input id="bookYear" placeholder="Year">
+<button onclick="addBook()">Add Book</button>
+
+<input id="searchBook" placeholder="Search by Title">
+<button onclick="searchBooks()">Search</button>
+
+<ul id="bookList"></ul>
+</div>
+
+<!-- MINI PROJECT 3 -->
+<div class="section">
+<h2>Mini Project 3: Student Record Manager</h2>
+<input id="stuName" placeholder="Name">
+<input id="stuRoll" placeholder="Roll No">
+<input id="stuMarks" type="number" placeholder="Marks">
+<button onclick="addStudent()">Add Student</button>
+
+<table>
+<thead>
+<tr><th>Name</th><th>Roll</th><th>Marks</th><th>Grade</th></tr>
+</thead>
+<tbody id="stuTable"></tbody>
+</table>
+</div>
+
+<!-- MINI PROJECT 4 -->
+<div class="section">
+<h2>Mini Project 4: Budget Manager</h2>
+<input id="income" type="number" placeholder="Income">
+<button onclick="budget.addIncome()">Add Income</button>
+
+<input id="expense" type="number" placeholder="Expense">
+<button onclick="budget.addExpense()">Add Expense</button>
+
+<p id="budgetResult"></p>
+</div>
+
+<!-- MINI PROJECT 5 -->
+<div class="section">
+<h2>Mini Project 5: Shopping Cart System</h2>
+<input id="itemName" placeholder="Item Name">
+<input id="itemPrice" type="number" placeholder="Price">
+<button onclick="addToCart()">Add to Cart</button>
+
+<ul id="cartList"></ul>
+<p id="cartTotal"></p>
+</div>
+
+<!-- MINI PROJECT 6 -->
+<div class="section">
+<h2>Mini Project 6: Bank Account Management</h2>
+<input id="amount" type="number" placeholder="Amount">
+<button onclick="deposit()">Deposit</button>
+<button onclick="withdraw()">Withdraw</button>
+<p id="balance"></p>
+</div>
+
+<script>
+/* ===== MINI PROJECT 1 ===== */
+function Employee(name, position, salary){
+    this.name = name;
+    this.position = position;
+    this.salary = salary;
+}
+Employee.prototype.increaseSalary = function(amount){
+    this.salary += amount;
+};
+
+let employees = [];
+
+function addEmployee(){
+    let emp = new Employee(empName.value, empPos.value, Number(empSal.value));
+    emp.increaseSalary(0);
+    employees.push(emp);
+    empTable.innerHTML = "";
+    employees.forEach(e=>{
+        empTable.innerHTML += `<tr><td>${e.name}</td><td>${e.position}</td><td>${e.salary}</td></tr>`;
+    });
+}
+
+/* ===== MINI PROJECT 2 ===== */
+function Book(title, author, year){
+    this.title = title;
+    this.author = author;
+    this.year = year;
+}
+let books = [];
+
+function addBook(){
+    books.push(new Book(bookTitle.value, bookAuthor.value, bookYear.value));
+    displayBooks(books);
+}
+function searchBooks(){
+    let result = books.filter(b=>b.title.includes(searchBook.value));
+    displayBooks(result);
+}
+function displayBooks(list){
+    bookList.innerHTML="";
+    list.forEach(b=>{
+        bookList.innerHTML += `<li>${b.title} - ${b.author} (${b.year})</li>`;
+    });
+}
+
+/* ===== MINI PROJECT 3 ===== */
+function Student(name, roll, marks){
+    this.name = name;
+    this.roll = roll;
+    this.marks = marks;
+}
+Student.prototype.grade = function(){
+    return this.marks>=90?"A":this.marks>=75?"B":this.marks>=50?"C":"F";
+};
+let students = [];
+
+function addStudent(){
+    students.push(new Student(stuName.value, stuRoll.value, Number(stuMarks.value)));
+    stuTable.innerHTML="";
+    students.forEach(s=>{
+        stuTable.innerHTML += `<tr><td>${s.name}</td><td>${s.roll}</td><td>${s.marks}</td><td>${s.grade()}</td></tr>`;
+    });
+}
+
+/* ===== MINI PROJECT 4 ===== */
+const budget = (function(){
+    let income=0, expense=0;
+    return {
+        addIncome(){
+            income += Number(document.getElementById("income").value);
+            update();
+        },
+        addExpense(){
+            expense += Number(document.getElementById("expense").value);
+            update();
+        }
+    };
+    function update(){
+        budgetResult.innerText = `Income: ${income} | Expense: ${expense} | Balance: ${income-expense}`;
+    }
+})();
+
+/* ===== MINI PROJECT 5 ===== */
+let cart = [];
+function addToCart(){
+    cart.push(Number(itemPrice.value));
+    let total = cart.reduce((a,b)=>a+b,0);
+    cartList.innerHTML += `<li>${itemName.value} - ₹${itemPrice.value}</li>`;
+    cartTotal.innerText = "Total: ₹" + total;
+}
+
+/* ===== MINI PROJECT 6 ===== */
+function BankAccount(accNo, balance){
+    this.accNo = accNo;
+    this.balance = balance;
+}
+BankAccount.prototype.deposit = function(amount){
+    this.balance += amount;
+};
+BankAccount.prototype.withdraw = function(amount){
+    if(amount<=this.balance) this.balance -= amount;
+    else alert("Insufficient Balance");
+};
+
+let account = new BankAccount(101, 0);
+
+function deposit(){
+    account.deposit(Number(amount.value));
+    balance.innerText = "Balance: ₹" + account.balance;
+}
+function withdraw(){
+    account.withdraw(Number(amount.value));
+    balance.innerText = "Balance: ₹" + account.balance;
+}
+</script>
+
+</body>
+</html>
